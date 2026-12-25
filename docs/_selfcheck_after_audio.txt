@@ -1,0 +1,116 @@
+﻿  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Shared -> D:\LanGroupCall\build\Server\LanGroupCall.Shared.dll
+  Server -> D:\LanGroupCall\build\Server\LanGroupCall.Server.exe
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.94
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Shared -> D:\LanGroupCall\build\Client\LanGroupCall.Shared.dll
+  Client -> D:\LanGroupCall\build\Client\LanGroupCall.Client.exe
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.25
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Shared -> D:\LanGroupCall\build\SelfCheck\LanGroupCall.Shared.dll
+  Server -> D:\LanGroupCall\build\SelfCheck\LanGroupCall.Server.exe
+  Client -> D:\LanGroupCall\build\SelfCheck\LanGroupCall.Client.exe
+  SelfCheck -> D:\LanGroupCall\build\SelfCheck\LanGroupCall.SelfCheck.exe
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.35
+Thu muc test: C:\Users\chieu\OneDrive\Tài liệu\deepseek-harness\default-workspace\LanGroupCall\.testtmp\lgc-selfcheck-f5f364c5
+
+PASS  AudioPacket: độ dài gói = 16 + payload
+PASS  AudioPacket: header round-trip (codec/seq/clientId/token)
+PASS  AudioPacket: payload giữ nguyên byte
+PASS  AudioPacket: gói ngắn hơn 16 byte bị từ chối
+PASS  AudioPacket: sai version bị từ chối
+PASS  DropQueue: chứa đủ 4 gói
+PASS  DropQueue: đầy thì bỏ gói cũ nhất (không chặn)
+PASS  DropQueue: gói cũ nhất (0) đã bị bỏ, gói kế tiếp là 1
+PASS  DropQueue: sau khi bỏ 1 gói cũ, còn đúng 4 gói mới (1,2,3,4)
+PASS  DropQueue: 100k gói đồng thời không lỗi
+PASS  DropQueue: mọi gói hoặc được lấy hoặc bị drop-old (không mất gói)
+PASS  Jitter: chưa đủ prefill 3 gói thì chưa phát
+PASS  Jitter: prefill xong phát đúng thứ tự
+PASS  Jitter: gói đến đảo thứ tự vẫn phát đúng
+PASS  Jitter: gói đến muộn (seq đã phát) bị bỏ
+PASS  Jitter: gói trùng không được tính là đủ prefill
+PASS  Jitter: sau gói thứ 3 (không trùng) mới bắt đầu phát
+PASS  Jitter: im lặng không đẩy playhead (gói kế vẫn nhận)
+PASS  Jitter: khoảng lặng > 160 ms thì nhảy tới gói mới
+PASS  Jitter: quá 8 gói thì bỏ gói cũ, phát gói mới nhất sau 7 khung im lặng
+PASS  Jitter: seq quay vòng 65535 → 0 vẫn đúng
+PASS  Jitter: trộn bão hoà dương ở 32767
+PASS  Jitter: trộn bão hoà âm ở -32768
+PASS  Jitter: PCM đọc little-endian
+PASS  Jitter: Push/Mix đồng thời không lỗi, không deadlock
+PASS  LogFile: log.txt được tạo
+PASS  LogFile: vượt MaxBytes thì xoay vòng sang log.txt.old
+PASS  LogFile: file hiện tại bị giới hạn sau xoay vòng
+PASS  LogFile: sự kiện Line vẫn phát cho UI realtime
+PASS  NextSevenAm: 06:30 → 07:00 cùng ngày
+PASS  NextSevenAm: đúng 07:00 → 07:00 hôm sau
+PASS  NextSevenAm: 23:59 → 07:00 hôm sau
+PASS  ChatStore: chat nhóm chỉ lấy tin gửi cho nhóm (bỏ tin 4 ngày)
+PASS  ChatStore: chat riêng thấy cả 2 chiều
+PASS  ChatStore: purge bỏ tin cũ hơn 3 ngày
+PASS  ChatStore: không lẫn tin của cặp khác
+PASS  UserStore: lần đầu tạo 2 user mặc định (admin/user1)
+PASS  UserStore: user đầu là operator
+PASS  UserStore: thêm user2
+PASS  UserStore: không thêm trùng tên
+PASS  UserStore: sửa mật khẩu user2
+PASS  UserStore: mật khẩu mới đã lưu
+PASS  UserStore: ghi ra file và đọc lại được
+PASS  UserStore: xóa user2
+PASS  Server: khởi động, cổng 47800 (TCP) / 47801 (UDP)
+PASS  Login: admin đăng nhập OK
+PASS  Login: admin nhận role operator
+PASS  Login: server cấp clientId + token cho audio
+PASS  Login: server trả cổng audio
+PASS  Login: sai mật khẩu bị từ chối
+PASS  Login: user1 đăng nhập OK
+PASS  Login: user1 nhận role user
+PASS  Presence: admin thấy user1 online
+PASS  Login: user2 đăng nhập OK
+PASS  Call: operator gọi user1 → cả 2 nhận callStart
+PASS  Call: user1 thấy 2 thành viên
+PASS  Call: user1 biết người gọi là admin
+PASS  Call: có callId
+PASS  Call: gọi user2 khi đang gọi → callAdd (Thêm vào cuộc họp)
+PASS  Call: cuộc họp có 3 thành viên
+PASS  Call: user thường không được gọi (nhận error)
+PASS  Audio: server chuyển tiếp 5 gói của admin tới user1 (nhận 5)
+PASS  Audio: gói tới user1 giữ nguyên clientId gốc + payload
+PASS  Audio: server chuyển tiếp 5 gói tới user2 (nhận 5)
+PASS  Audio: gói keepalive (payload rỗng) không bị chuyển tiếp
+PASS  Audio: gói sai token bị server loại
+PASS  Chat: tin nhóm tới user1
+PASS  Chat: tin nhóm tới user2
+PASS  Chat: người gửi cũng nhận lại tin của mình
+PASS  Chat: tin riêng tới user2
+PASS  Chat: tin riêng không lộ sang admin
+PASS  Chat: lịch sử nhóm trả về từ server
+PASS  Call: hangup → cả 2 nhận callEnd
+PASS  Call: không còn phiên nào sau khi kết thúc
+PASS  Reset: NextResetAt ở tương lai (26/12 07:00)
+PASS  Reset: client nhận sessionReset
+PASS  Reset: server đóng phiên
+PASS  Reset: không còn ai online
+PASS  Server: dừng sạch
+
+Kết quả: 79 PASS, 0 FAIL
+

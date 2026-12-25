@@ -30,8 +30,10 @@ namespace LanGroupCall.Server
 
         public int Count { get { lock (this) return _count; } }
 
-        public void Push(byte[] data, IPEndPoint dest)
+        /// <summary>Trả về true nếu đã bỏ gói cũ nhất để lấy chỗ cho gói mới.</summary>
+        public bool Push(byte[] data, IPEndPoint dest)
         {
+            bool evicted = false;
             lock (this)
             {
                 if (_count == _data.Length)
@@ -39,12 +41,14 @@ namespace LanGroupCall.Server
                     _head = (_head + 1) % _data.Length;
                     _count--;
                     Dropped++;
+                    evicted = true;
                 }
                 int i = (_head + _count) % _data.Length;
                 _data[i] = data;
                 _dest[i] = dest;
                 _count++;
             }
+            return evicted;
         }
 
         public bool TryPop(out byte[] data, out IPEndPoint dest)
@@ -89,7 +93,6 @@ namespace LanGroupCall.Server
         volatile bool _run;
 
         public long In, Out, Dropped, Invalid, SendErrors;
-        public long NoEndpointSkips, MissingTargetSkips;
 
         public AudioRelay(int port, LogFile log, int queueSize = 32)
         {
@@ -101,17 +104,6 @@ namespace LanGroupCall.Server
         public int Port { get { return _port; } }
 
         public int PeerCount { get { return _peers.Count; } }
-
-        public int ReadyCount
-        {
-            get
-            {
-                int n = 0;
-                var arr = _snapshot;
-                for (int i = 0; i < arr.Length; i++) if (arr[i].EndPoint != null) n++;
-                return n;
-            }
-        }
 
         public void Start()
         {
@@ -196,10 +188,10 @@ namespace LanGroupCall.Server
                 {
                     if (peers[i] == cid) continue;
                     Peer target;
-                    if (!_peers.TryGetValue(peers[i], out target)) { MissingTargetSkips++; continue; }
+                    if (!_peers.TryGetValue(peers[i], out target)) continue;
                     var dest = target.EndPoint;
-                    if (dest == null) { NoEndpointSkips++; continue; }      // peer chưa gửi keepalive
-                    target.Queue.Push(copy, dest);   // 1 mảng dùng chung cho mọi peer
+                    if (dest == null) continue;      // peer chưa gửi keepalive
+                    if (target.Queue.Push(copy, dest)) Dropped++;   // 1 mảng dùng chung cho mọi peer
                 }
             }
         }

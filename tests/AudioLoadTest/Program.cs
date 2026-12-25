@@ -499,7 +499,7 @@ namespace LanGroupCall.AudioLoadTest
                 }
                 Thread.Sleep(500);
                 Console.WriteLine("UDP: " + n + " socket, đã gửi keepalive để server học endpoint; SO_RCVBUF=" +
-                    string.Join(",", bufferSizes.ConvertAll(x => x.ToString(Inv)).ToArray()) + " B; server học được " + core.Audio.ReadyCount + "/" + n + " endpoint.");
+                    string.Join(",", bufferSizes.ConvertAll(x => x.ToString(Inv)).ToArray()) + " B.");
 
                 // Đồng hồ hi-res (timeBeginPeriod) để thread gửi bám lịch 20 ms.
                 try { TimeBeginPeriod(1); timerSet = true; } catch { }
@@ -543,8 +543,6 @@ namespace LanGroupCall.AudioLoadTest
                 long serverDropped = core.Audio.Dropped;
                 long serverInvalid = core.Audio.Invalid;
                 long serverSendErrors = core.Audio.SendErrors;
-                long serverNoEndpointSkips = core.Audio.NoEndpointSkips;
-                long serverMissingTargetSkips = core.Audio.MissingTargetSkips;
 
                 foreach (var c in clients) c.StopReceive();
                 TimeSpan cpu1 = proc.TotalProcessorTime;
@@ -630,8 +628,6 @@ namespace LanGroupCall.AudioLoadTest
                 Console.WriteLine("--- KẾT QUẢ ĐO TẠI CLIENT ---");
                 Console.WriteLine("Gửi lên server: " + totalSent + "/" + ((long)n * frames) + " gói (lỗi gửi: " + sendErrors + "; lỗi nhận socket: " + rxErrors + "; gói lạ: " + invalidPkts + "; sender lạ: " + unknownSender + ")");
                 Console.WriteLine("Server AudioRelay: In=" + serverIn + ", Out=" + serverOut + ", Dropped=" + serverDropped + ", Invalid=" + serverInvalid + ", SendErrors=" + serverSendErrors + " (fan-out tối đa " + (serverIn * (n - 1)) + ")");
-                if (serverNoEndpointSkips > 0 || serverMissingTargetSkips > 0)
-                    Console.WriteLine("=> Server bỏ qua lúc fan-out: noEndpoint=" + serverNoEndpointSkips + ", missingTarget=" + serverMissingTargetSkips);
                 Console.WriteLine("Client nhận unique: " + totalUnique + "/" + totalExpected + " = " + N3(PercentOf(totalUnique, totalExpected)) + "% | MẤT " + totalMissing + " (" + N3(PercentOf(totalMissing, totalExpected)) + "%)");
                 Console.WriteLine("Trùng: " + totalDup + " | Đảo thứ tự: " + totalReo + " | Tổng gói nhận (kể cả trùng): " + totalReceived);
                 long serverOutMax = serverIn * (n - 1);

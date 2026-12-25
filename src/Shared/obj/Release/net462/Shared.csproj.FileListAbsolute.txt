@@ -13,3 +13,4 @@ D:\LanGroupCall\build\SelfCheck\LanGroupCall.Shared.dll
 D:\LanGroupCall\build\SelfCheck\LanGroupCall.Shared.pdb
 D:\LanGroupCall\build\LoadTest\LanGroupCall.Shared.dll
 D:\LanGroupCall\build\LoadTest\LanGroupCall.Shared.pdb
+D:\LanGroupCall\src\Shared\obj\Release\net462\Shared.sourcelink.json

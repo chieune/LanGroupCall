@@ -9,3 +9,4 @@ D:\LanGroupCall\tests\AudioLoadTest\obj\Release\net462\AudioLoadTest.csproj.Core
 D:\LanGroupCall\tests\AudioLoadTest\obj\Release\net462\AudioLoa.FC026E2E.Up2Date
 D:\LanGroupCall\tests\AudioLoadTest\obj\Release\net462\LanGroupCall.AudioLoadTest.exe
 D:\LanGroupCall\tests\AudioLoadTest\obj\Release\net462\LanGroupCall.AudioLoadTest.pdb
+D:\LanGroupCall\tests\AudioLoadTest\obj\Release\net462\AudioLoadTest.sourcelink.json

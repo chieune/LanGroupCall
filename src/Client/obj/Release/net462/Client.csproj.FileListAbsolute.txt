@@ -15,3 +15,4 @@ D:\LanGroupCall\build\SelfCheck\LanGroupCall.Client.pdb
 D:\LanGroupCall\build\LoadTest\LanGroupCall.Client.exe.config
 D:\LanGroupCall\build\LoadTest\LanGroupCall.Client.exe
 D:\LanGroupCall\build\LoadTest\LanGroupCall.Client.pdb
+D:\LanGroupCall\src\Client\obj\Release\net462\Client.sourcelink.json

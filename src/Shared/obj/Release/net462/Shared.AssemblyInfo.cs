@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LanGroupCall.Shared")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+471d87d9389b8ef64fd503de5324262a74d5fa9a")]
 [assembly: System.Reflection.AssemblyProductAttribute("LanGroupCall.Shared")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LanGroupCall.Shared")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -15,3 +15,4 @@ D:\LanGroupCall\build\SelfCheck\LanGroupCall.Server.pdb
 D:\LanGroupCall\build\LoadTest\LanGroupCall.Server.exe.config
 D:\LanGroupCall\build\LoadTest\LanGroupCall.Server.exe
 D:\LanGroupCall\build\LoadTest\LanGroupCall.Server.pdb
+D:\LanGroupCall\src\Server\obj\Release\net462\Server.sourcelink.json

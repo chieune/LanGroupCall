@@ -9,3 +9,4 @@ D:\LanGroupCall\tests\SelfCheck\obj\Release\net462\SelfCheck.csproj.CoreCompileI
 D:\LanGroupCall\tests\SelfCheck\obj\Release\net462\SelfCheck.csproj.Up2Date
 D:\LanGroupCall\tests\SelfCheck\obj\Release\net462\LanGroupCall.SelfCheck.exe
 D:\LanGroupCall\tests\SelfCheck\obj\Release\net462\LanGroupCall.SelfCheck.pdb
+D:\LanGroupCall\tests\SelfCheck\obj\Release\net462\SelfCheck.sourcelink.json
