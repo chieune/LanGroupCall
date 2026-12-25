@@ -1,0 +1,17 @@
+D:\LanGroupCall\build\Server\LanGroupCall.Server.exe.config
+D:\LanGroupCall\build\Server\LanGroupCall.Server.exe
+D:\LanGroupCall\build\Server\LanGroupCall.Server.pdb
+D:\LanGroupCall\src\Server\obj\Release\net462\Server.csproj.AssemblyReference.cache
+D:\LanGroupCall\src\Server\obj\Release\net462\Server.GeneratedMSBuildEditorConfig.editorconfig
+D:\LanGroupCall\src\Server\obj\Release\net462\Server.AssemblyInfoInputs.cache
+D:\LanGroupCall\src\Server\obj\Release\net462\Server.AssemblyInfo.cs
+D:\LanGroupCall\src\Server\obj\Release\net462\Server.csproj.CoreCompileInputs.cache
+D:\LanGroupCall\src\Server\obj\Release\net462\Server.csproj.Up2Date
+D:\LanGroupCall\src\Server\obj\Release\net462\LanGroupCall.Server.exe
+D:\LanGroupCall\src\Server\obj\Release\net462\LanGroupCall.Server.pdb
+D:\LanGroupCall\build\SelfCheck\LanGroupCall.Server.exe.config
+D:\LanGroupCall\build\SelfCheck\LanGroupCall.Server.exe
+D:\LanGroupCall\build\SelfCheck\LanGroupCall.Server.pdb
+D:\LanGroupCall\build\LoadTest\LanGroupCall.Server.exe.config
+D:\LanGroupCall\build\LoadTest\LanGroupCall.Server.exe
+D:\LanGroupCall\build\LoadTest\LanGroupCall.Server.pdb

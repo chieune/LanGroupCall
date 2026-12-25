@@ -1,0 +1,53 @@
+﻿=== LanGroupCall AudioLoadTest ===
+Client giả: 24 | 50 gói/s/client (20 ms/gói, PCM16 320 B) | 20 s = 1000 khung/sender
+Loopback: TCP 47900, UDP 47901 | 12 CPU | tiến trình 32-bit
+Server: ServerCore thật (cùng tiến trình); signaling dùng NetClient thật; audio dùng UDP thô giả lập.
+CHÚ Ý: 24 > 16 (mức tối đa của sản phẩm) — đây là phép thử vượt tải.
+ServerCore: ĐANG CHẠY.
+Đăng nhập: 24/24 (NetClient thật trên TCP).
+Cuộc gọi nhóm: 24 thành viên (admin gọi lần lượt user1..user23), tất cả đã nhận danh sách đủ.
+UDP: 24 socket, đã gửi keepalive để server học endpoint; SO_RCVBUF=65536 B; server học được 24/24 endpoint.
+Đang gửi liên tục 20 s ...
+Đã gửi xong; chờ rút hàng đợi...
+Hết thời gian chờ rút hàng đợi (In=24000/24000, Out=514413/552000).
+
+--- KẾT QUẢ ĐO TẠI CLIENT ---
+Gửi lên server: 24000/24000 gói (lỗi gửi: 0; lỗi nhận socket: 0; gói lạ: 0; sender lạ: 0)
+Server AudioRelay: In=24000, Out=514413, Dropped=0, Invalid=0, SendErrors=0 (fan-out tối đa 552000)
+Client nhận unique: 514413/552000 = 93.191% | MẤT 37587 (6.809%)
+Trùng: 0 | Đảo thứ tự: 0 | Tổng gói nhận (kể cả trùng): 514413
+=> Server chỉ chuyển 514413/552000 gói: hụt 37587 (SendErrors=0, Dropped=0). Phần hụt này CHƯA tới client nên không phải do buffer nhận của client.
+Độ trễ 1 chiều tại client (ms, n=514413): avg 7.60 | p50 6.45 | p95 18.70 | p99 23.36 | max 42.05
+Khoảng hở giữa 2 gói kế tiếp cùng luồng (ms): avg 21.46 | max 185.47 | >60ms 1259 | >100ms 106 | >200ms 0
+Thời gian gửi thực: 19.98 s | CPU tiến trình (ServerCore + client giả): 58.7% của 1 nhân
+
+Từng client (nhận unique / kỳ vọng | mất | trùng | đảo | p99 ms | max gap ms):
+  admin     22010/23000 |    990 |    0 |    0 |   22.07 |  152.17
+  user1     21596/23000 |   1404 |    0 |    0 |   22.06 |  184.93
+  user2     21554/23000 |   1446 |    0 |    0 |   21.89 |  185.03
+  user3     21504/23000 |   1496 |    0 |    0 |   22.08 |  185.26
+  user4     21488/23000 |   1512 |    0 |    0 |   21.91 |  185.32
+  user5     21471/23000 |   1529 |    0 |    0 |   21.76 |  185.12
+  user6     21471/23000 |   1529 |    0 |    0 |   22.32 |  183.78
+  user7     21463/23000 |   1537 |    0 |    0 |   22.87 |  184.13
+  user8     21463/23000 |   1537 |    0 |    0 |   23.14 |  185.33
+  user9     21442/23000 |   1558 |    0 |    0 |   23.24 |  124.28
+  user10    21425/23000 |   1575 |    0 |    0 |   22.57 |  185.47
+  user11    21416/23000 |   1584 |    0 |    0 |   22.86 |  184.86
+  user12    21413/23000 |   1587 |    0 |    0 |   23.52 |  165.71
+  user13    21401/23000 |   1599 |    0 |    0 |   23.46 |  184.68
+  user14    21398/23000 |   1602 |    0 |    0 |   23.29 |  184.67
+  user15    21396/23000 |   1604 |    0 |    0 |   23.54 |  184.78
+  user16    21366/23000 |   1634 |    0 |    0 |   23.33 |  184.69
+  user17    21348/23000 |   1652 |    0 |    0 |   23.73 |  183.62
+  user18    21340/23000 |   1660 |    0 |    0 |   24.36 |  182.68
+  user19    21338/23000 |   1662 |    0 |    0 |   24.70 |  182.90
+  user20    21325/23000 |   1675 |    0 |    0 |   24.46 |  177.31
+  user21    21298/23000 |   1702 |    0 |    0 |   24.27 |  177.44
+  user22    21258/23000 |   1742 |    0 |    0 |   24.33 |  177.59
+  user23    21229/23000 |   1771 |    0 |    0 |   24.51 |  175.79
+
+KẾT LUẬN: CÓ DẤU HIỆU NGHẼN — mất 37587, trùng 0, đảo 0, server Out 514413/552000 (Dropped 0, SendErrors 0), p99 23.36 ms, gap tối đa 185.47 ms.
+Tiêu chí cảnh báo: mất>0 hoặc trùng>0 hoặc đảo thứ tự>0 hoặc server Dropped>0 hoặc server Out<fan-out tối đa hoặc p99>100 ms hoặc gap>150 ms.
+Đây là đo trên loopback cùng tiến trình, không thay thế phép đo 2 máy LAN thật.
+

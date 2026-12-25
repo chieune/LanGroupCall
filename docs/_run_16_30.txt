@@ -1,0 +1,42 @@
+﻿=== LanGroupCall AudioLoadTest ===
+Client giả: 16 | 50 gói/s/client (20 ms/gói, PCM16 320 B) | 30 s = 1500 khung/sender
+Loopback: TCP 47900, UDP 47901 | 12 CPU | tiến trình 32-bit
+Server: ServerCore thật (cùng tiến trình); signaling dùng NetClient thật; audio dùng UDP thô giả lập.
+ServerCore: ĐANG CHẠY.
+Đăng nhập: 16/16 (NetClient thật trên TCP).
+Cuộc gọi nhóm: 16 thành viên (admin gọi lần lượt user1..user15), tất cả đã nhận danh sách đủ.
+UDP: 16 socket, đã gửi keepalive để server học endpoint; SO_RCVBUF=65536 B; server học được 16/16 endpoint.
+Đang gửi liên tục 30 s ...
+Đã gửi xong; chờ rút hàng đợi...
+
+--- KẾT QUẢ ĐO TẠI CLIENT ---
+Gửi lên server: 24000/24000 gói (lỗi gửi: 0; lỗi nhận socket: 0; gói lạ: 0; sender lạ: 0)
+Server AudioRelay: In=24000, Out=360000, Dropped=0, Invalid=0, SendErrors=0 (fan-out tối đa 360000)
+Client nhận unique: 360000/360000 = 100.000% | MẤT 0 (0.000%)
+Trùng: 0 | Đảo thứ tự: 0 | Tổng gói nhận (kể cả trùng): 360000
+Độ trễ 1 chiều tại client (ms, n=360000): avg 3.16 | p50 2.62 | p95 8.39 | p99 12.97 | max 21.02
+Khoảng hở giữa 2 gói kế tiếp cùng luồng (ms): avg 20.00 | max 48.22 | >60ms 0 | >100ms 0 | >200ms 0
+Thời gian gửi thực: 29.98 s | CPU tiến trình (ServerCore + client giả): 57.0% của 1 nhân
+
+Từng client (nhận unique / kỳ vọng | mất | trùng | đảo | p99 ms | max gap ms):
+  admin     22500/22500 |      0 |    0 |    0 |   11.49 |   47.41
+  user1     22500/22500 |      0 |    0 |    0 |   11.77 |   47.69
+  user2     22500/22500 |      0 |    0 |    0 |   12.02 |   47.82
+  user3     22500/22500 |      0 |    0 |    0 |   12.23 |   47.83
+  user4     22500/22500 |      0 |    0 |    0 |   12.38 |   47.87
+  user5     22500/22500 |      0 |    0 |    0 |   12.51 |   47.93
+  user6     22500/22500 |      0 |    0 |    0 |   12.64 |   47.94
+  user7     22500/22500 |      0 |    0 |    0 |   12.82 |   47.99
+  user8     22500/22500 |      0 |    0 |    0 |   13.07 |   48.02
+  user9     22500/22500 |      0 |    0 |    0 |   13.18 |   48.12
+  user10    22500/22500 |      0 |    0 |    0 |   13.33 |   48.12
+  user11    22500/22500 |      0 |    0 |    0 |   13.46 |   48.20
+  user12    22500/22500 |      0 |    0 |    0 |   13.60 |   48.22
+  user13    22500/22500 |      0 |    0 |    0 |   13.73 |   48.19
+  user14    22500/22500 |      0 |    0 |    0 |   13.88 |   48.19
+  user15    22500/22500 |      0 |    0 |    0 |   14.02 |   48.18
+
+KẾT LUẬN: KHÔNG THẤY NGHẼN — 0 mất, 0 trùng, 0 đảo; p99 12.97 ms; gap tối đa 48.22 ms; server Out 360000/360000.
+Tiêu chí cảnh báo: mất>0 hoặc trùng>0 hoặc đảo thứ tự>0 hoặc server Dropped>0 hoặc server Out<fan-out tối đa hoặc p99>100 ms hoặc gap>150 ms.
+Đây là đo trên loopback cùng tiến trình, không thay thế phép đo 2 máy LAN thật.
+

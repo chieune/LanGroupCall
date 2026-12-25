@@ -1,0 +1,9 @@
+D:\LanGroupCall\src\Shared\bin\Debug\net462\LanGroupCall.Shared.dll
+D:\LanGroupCall\src\Shared\bin\Debug\net462\LanGroupCall.Shared.pdb
+D:\LanGroupCall\src\Shared\obj\Debug\net462\Shared.csproj.AssemblyReference.cache
+D:\LanGroupCall\src\Shared\obj\Debug\net462\Shared.GeneratedMSBuildEditorConfig.editorconfig
+D:\LanGroupCall\src\Shared\obj\Debug\net462\Shared.AssemblyInfoInputs.cache
+D:\LanGroupCall\src\Shared\obj\Debug\net462\Shared.AssemblyInfo.cs
+D:\LanGroupCall\src\Shared\obj\Debug\net462\Shared.csproj.CoreCompileInputs.cache
+D:\LanGroupCall\src\Shared\obj\Debug\net462\LanGroupCall.Shared.dll
+D:\LanGroupCall\src\Shared\obj\Debug\net462\LanGroupCall.Shared.pdb

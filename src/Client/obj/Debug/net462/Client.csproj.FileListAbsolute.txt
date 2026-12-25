@@ -1,0 +1,13 @@
+D:\LanGroupCall\src\Client\obj\Debug\net462\Client.csproj.AssemblyReference.cache
+D:\LanGroupCall\src\Client\obj\Debug\net462\Client.GeneratedMSBuildEditorConfig.editorconfig
+D:\LanGroupCall\src\Client\obj\Debug\net462\Client.AssemblyInfoInputs.cache
+D:\LanGroupCall\src\Client\obj\Debug\net462\Client.AssemblyInfo.cs
+D:\LanGroupCall\src\Client\obj\Debug\net462\Client.csproj.CoreCompileInputs.cache
+D:\LanGroupCall\src\Client\bin\Debug\net462\LanGroupCall.Client.exe.config
+D:\LanGroupCall\src\Client\bin\Debug\net462\LanGroupCall.Client.exe
+D:\LanGroupCall\src\Client\bin\Debug\net462\LanGroupCall.Client.pdb
+D:\LanGroupCall\src\Client\bin\Debug\net462\LanGroupCall.Shared.dll
+D:\LanGroupCall\src\Client\bin\Debug\net462\LanGroupCall.Shared.pdb
+D:\LanGroupCall\src\Client\obj\Debug\net462\Client.csproj.Up2Date
+D:\LanGroupCall\src\Client\obj\Debug\net462\LanGroupCall.Client.exe
+D:\LanGroupCall\src\Client\obj\Debug\net462\LanGroupCall.Client.pdb

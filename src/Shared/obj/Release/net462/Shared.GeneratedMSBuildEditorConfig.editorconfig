@@ -1,0 +1,5 @@
+is_global = true
+build_property.RootNamespace = LanGroupCall.Shared
+build_property.ProjectDir = D:\LanGroupCall\src\Shared\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 

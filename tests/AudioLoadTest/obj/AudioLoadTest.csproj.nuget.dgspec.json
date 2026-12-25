@@ -1,0 +1,226 @@
+{
+  "format": 1,
+  "restore": {
+    "D:\\LanGroupCall\\tests\\AudioLoadTest\\AudioLoadTest.csproj": {}
+  },
+  "projects": {
+    "D:\\LanGroupCall\\src\\Client\\Client.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\LanGroupCall\\src\\Client\\Client.csproj",
+        "projectName": "LanGroupCall.Client",
+        "projectPath": "D:\\LanGroupCall\\src\\Client\\Client.csproj",
+        "packagesPath": "C:\\Users\\chieu\\.nuget\\packages\\",
+        "outputPath": "D:\\LanGroupCall\\src\\Client\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\chieu\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net462"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net462": {
+            "targetAlias": "net462",
+            "projectReferences": {
+              "D:\\LanGroupCall\\src\\Shared\\Shared.csproj": {
+                "projectPath": "D:\\LanGroupCall\\src\\Shared\\Shared.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net462": {
+          "targetAlias": "net462",
+          "dependencies": {
+            "Microsoft.NETFramework.ReferenceAssemblies": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[1.0.3, )",
+              "autoReferenced": true
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.428\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\LanGroupCall\\src\\Server\\Server.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\LanGroupCall\\src\\Server\\Server.csproj",
+        "projectName": "LanGroupCall.Server",
+        "projectPath": "D:\\LanGroupCall\\src\\Server\\Server.csproj",
+        "packagesPath": "C:\\Users\\chieu\\.nuget\\packages\\",
+        "outputPath": "D:\\LanGroupCall\\src\\Server\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\chieu\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net462"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net462": {
+            "targetAlias": "net462",
+            "projectReferences": {
+              "D:\\LanGroupCall\\src\\Shared\\Shared.csproj": {
+                "projectPath": "D:\\LanGroupCall\\src\\Shared\\Shared.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net462": {
+          "targetAlias": "net462",
+          "dependencies": {
+            "Microsoft.NETFramework.ReferenceAssemblies": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[1.0.3, )",
+              "autoReferenced": true
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.428\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\LanGroupCall\\src\\Shared\\Shared.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\LanGroupCall\\src\\Shared\\Shared.csproj",
+        "projectName": "LanGroupCall.Shared",
+        "projectPath": "D:\\LanGroupCall\\src\\Shared\\Shared.csproj",
+        "packagesPath": "C:\\Users\\chieu\\.nuget\\packages\\",
+        "outputPath": "D:\\LanGroupCall\\src\\Shared\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\chieu\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net462"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net462": {
+            "targetAlias": "net462",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net462": {
+          "targetAlias": "net462",
+          "dependencies": {
+            "Microsoft.NETFramework.ReferenceAssemblies": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[1.0.3, )",
+              "autoReferenced": true
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.428\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\LanGroupCall\\tests\\AudioLoadTest\\AudioLoadTest.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\LanGroupCall\\tests\\AudioLoadTest\\AudioLoadTest.csproj",
+        "projectName": "LanGroupCall.AudioLoadTest",
+        "projectPath": "D:\\LanGroupCall\\tests\\AudioLoadTest\\AudioLoadTest.csproj",
+        "packagesPath": "C:\\Users\\chieu\\.nuget\\packages\\",
+        "outputPath": "D:\\LanGroupCall\\tests\\AudioLoadTest\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\chieu\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net462"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net462": {
+            "targetAlias": "net462",
+            "projectReferences": {
+              "D:\\LanGroupCall\\src\\Client\\Client.csproj": {
+                "projectPath": "D:\\LanGroupCall\\src\\Client\\Client.csproj"
+              },
+              "D:\\LanGroupCall\\src\\Server\\Server.csproj": {
+                "projectPath": "D:\\LanGroupCall\\src\\Server\\Server.csproj"
+              },
+              "D:\\LanGroupCall\\src\\Shared\\Shared.csproj": {
+                "projectPath": "D:\\LanGroupCall\\src\\Shared\\Shared.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net462": {
+          "targetAlias": "net462",
+          "dependencies": {
+            "Microsoft.NETFramework.ReferenceAssemblies": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[1.0.3, )",
+              "autoReferenced": true
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.428\\RuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}
